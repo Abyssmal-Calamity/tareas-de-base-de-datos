@@ -1,0 +1,316 @@
+RA1:
+
+actividad 1: en draw.io
+
+Actividad 2:
+
+Gestión de Hospital
+PACIENTE (num_historia_clinica, nombre, fecha_nacimiento, direccion)
+
+DOCTOR (id_doctor, nombre, especialidad, num_licencia)
+
+CITA (id_cita, fecha, hora, diagnostico, num_historia_clinica_FK, id_doctor_FK)
+num_historia_clinica_FK hace referencia a PACIENTE(num_historia_clinica)
+id_doctor_FK hace referencia a DOCTOR(id_doctor)
+----------------------------------------------------------
+Red Social
+USUARIO (id_usuario, nombre, correo, fecha_nacimiento)
+
+PUBLICACION (id_publicacion, contenido, fecha, hora, id_usuario_FK)
+id_usuario_FK hace referencia a USUARIO(id_usuario)
+
+AMISTAD (id_usuario_1_FK, id_usuario_2_FK, fecha_amistad)
+
+Ambos campos forman una clave primaria compuesta.
+id_usuario_1_FK e id_usuario_2_FK hacen referencia a USUARIO(id_usuario)
+
+ME_GUSTA (id_usuario_FK, id_publicacion_FK)
+
+Ambos campos forman una clave primaria compuesta.
+
+id_usuario_FK hace referencia a USUARIO(id_usuario)
+id_publicacion_FK hace referencia a PUBLICACION(id_publicacion)
+-------------------------------------------------------------
+Sistema de Gestión Universitaria
+ESTUDIANTE (num_matricula, nombre, correo)
+
+PROFESOR (id_profesor, nombre, departamento)
+
+CURSO (codigo_curso, nombre, numero_credits, id_profesor_FK)
+id_profesor_FK hace referencia a PROFESOR(id_profesor)
+
+INSCRIPCION (num_matricula_FK, codigo_curso_FK, calificacion)
+
+Clave primaria compuesta por ambas llaves foráneas.
+num_matricula_FK hace referencia a ESTUDIANTE(num_matricula)
+codigo_curso_FK hace referencia a CURSO(codigo_curso)
+---------------------------------------------------------------
+
+Sistema de Reservas de Hotel
+HABITACION (num_habitacion, tipo, precio_noche)
+
+HUESPED (num_identificacion, nombre, telefono, correo)
+
+RESERVA (id_reserva, fecha_check_in, fecha_check_out, costo_total, num_identificacion_FK, num_habitacion_FK)
+
+num_identificacion_FK hace referencia a HUESPED
+(num_identificacion)num_habitacion_FK hace referencia a HABITACION(num_habitacion)
+--------------------------------------------------------------------
+Plataforma de Streaming de Música
+USUARIO (id_usuario, nombre, correo, tipo_suscripcion)
+
+CANCION (id_cancion, titulo, artista, album, duracion, reproducciones)
+
+LISTA_REPRODUCCION (id_lista, nombre_lista, id_usuario_FK)
+
+id_usuario_FK hace referencia a USUARIO(id_usuario)
+DETALLE_LISTA (id_lista_FK, id_cancion_FK, fecha_agregada)Clave primaria compuesta.id_lista_FK hace referencia a LISTA_REPRODUCCION(id_lista)
+id_cancion_FK hace referencia a CANCION(id_cancion)
+----------------------------------------------------------------------
+ Gestión de Veterinaria 
+
+DUEñO (num_identificacion, nombre, telefono, direccion)
+MASCOTA (id_mascota, nombre, especie, raza, edad, num_identificacion_FK)
+
+num_identificacion_FK hace referencia a DUEñO(num_identificacion)
+
+VETERINARIO (id_veterinario, nombre, especialidad)
+CONSULTA (id_consulta, fecha, hora, motivo, tratamiento, id_mascota_FK, id_veterinario_FK)
+
+id_mascota_FK hace referencia a MASCOTA(id_mascota)
+
+id_veterinario_FK hace referencia a VETERINARIO(id_veterinario)
+-----------------------------------------------------------------
+-----------------------------------------------------------------
+Actividad final de ra1
+
+Normalización Avanzada y Modelado en Pony Editor
+(la parte que no podía poner en draw.oi)
+----------------------------------------------------------
+1) Clínica Dental
+Clave primaria{Dentista, Fecha, Hora}
+
+Violaciones:
+
+2FN:
+Dentista --> Nombre Dentista
+Paciente --> Nombre Paciente
+{Dentista, Fecha} --> Consultorio
+
+---------------forma FN3 en codigo-----------------------------
+
+Dentista(
+  id_dentista PRIMARY KEY,
+  nombre
+)
+
+Paciente(
+  id_paciente PRIMARY KEY,
+  nombre
+)
+
+Consultorio_Asignado(
+  id_dentista,
+  fecha,
+  consultorio,
+  PRIMARY KEY(id_dentista, fecha)
+)
+
+Cita(
+  id_dentista,
+  fecha,
+  hora,
+  id_paciente,
+  PRIMARY KEY(id_dentista, fecha, hora),
+  FOREIGN KEY(id_dentista) REFERENCES Dentista,
+  FOREIGN KEY(id_paciente) REFERENCES Paciente
+)
+//////////////////////////////////////////////////////////////////////
+2 Agencia Hotelera
+PK {NIF, Contrato}
+
+Violaciones:
+
+2FN:
+
+NIF --> Nombre
+Contrato --> Hotel
+
+3FN:
+Hotel --> Ciudad, Categoría
+
+-----------------forma 3FN en codigo---------
+
+Empleado(
+  nif PRIMARY KEY,
+  nombre
+)
+
+Hotel(
+  id_hotel PRIMARY KEY,
+  ciudad,
+  categoria
+)
+
+Contrato(
+  id_contrato PRIMARY KEY,
+  id_hotel,
+  FOREIGN KEY(id_hotel) REFERENCES Hotel
+)
+
+Asignacion(
+  nif,
+  id_contrato,
+  horas,
+  PRIMARY KEY(nif, id_contrato),
+  FOREIGN KEY(nif) REFERENCES Empleado,
+  FOREIGN KEY(id_contrato) REFERENCES Contrato
+)
+////////////////////////////////////////////////////
+3 Películas
+PK {Título, Año, Actor}
+
+Violaciones:
+
+2FN: atributos dependen solo de (Título, Año)
+3FN: Estudio --> Dirección
+
+---------------------forma 3FN en código-------------------------
+Estudio(
+  nombre PRIMARY KEY,
+  direccion
+)
+
+Pelicula(
+  titulo,
+  anio,
+  duracion,
+  tipo,
+  estudio,
+  PRIMARY KEY(titulo, anio),
+  FOREIGN KEY(estudio) REFERENCES Estudio
+)
+
+Reparto(
+  titulo,
+  anio,
+  actor,
+  rol,
+  PRIMARY KEY(titulo, anio, actor),
+  FOREIGN KEY(titulo, anio) REFERENCES Pelicula
+)
+//////////////////////////////////////////////////////////
+4 Inventario
+PK Código Producto
+
+Violación
+3FN: Departamento --> Pasillo
+
+----------------forma 3FN en codigo-------------------
+Departamento(
+  nombre PRIMARY KEY,
+  pasillo
+)
+
+Producto(
+  id_producto PRIMARY KEY,
+  nombre,
+  precio,
+  unidad,
+  proveedor,
+  costo,
+  margen,
+  departamento,
+  FOREIGN KEY(departamento) REFERENCES Departamento
+)
+//////////////////////////////////////////////////////
+5 Registro Escolar
+PK {Matrícula, Materia}
+
+Violaciones
+
+2FN:
+Matrícula --> datos alumno
+Materia --> costo, profesor
+
+3FN:
+Casa --> color
+Profesor --> departamento
+--------------forma 3FN en codigo---------------------
+Alumno(
+  matricula PRIMARY KEY,
+  nombre,
+  direccion,
+  casa
+)
+
+Casa(
+  nombre PRIMARY KEY,
+  color
+)
+
+Profesor(
+  nombre PRIMARY KEY,
+  departamento
+)
+
+Materia(
+  nombre PRIMARY KEY,
+  costo,
+  profesor,
+  FOREIGN KEY(profesor) REFERENCES Profesor
+)
+
+Inscripcion(
+  matricula,
+  materia,
+  calificacion,
+  PRIMARY KEY(matricula, materia),
+  FOREIGN KEY(matricula) REFERENCES Alumno,
+  FOREIGN KEY(materia) REFERENCES Materia
+)
+////////////////////////////////////////77
+6 Galería de Arte
+PK {Cliente, Artista, Obra, Fecha}
+
+Violaciones
+
+2FN:
+Cliente --> datos
+Artista --> nombre
+(Artista, Obra) --> técnica
+
+-------------------forma 3FN en codigo-------------------------
+Cliente(
+  id_cliente PRIMARY KEY,
+  nombre,
+  telefono,
+  direccion,
+  ciudad
+)
+
+Artista(
+  id_artista PRIMARY KEY,
+  nombre
+)
+
+Obra(
+  id_artista,
+  titulo,
+  tecnica,
+  PRIMARY KEY(id_artista, titulo),
+  FOREIGN KEY(id_artista) REFERENCES Artista
+)
+
+Venta(
+  id_cliente,
+  id_artista,
+  titulo,
+  fecha,
+  precio,
+  PRIMARY KEY(id_cliente, id_artista, titulo, fecha),
+  FOREIGN KEY(id_cliente) REFERENCES Cliente,
+  FOREIGN KEY(id_artista, titulo) REFERENCES Obra
+)
+///////////////////////////////////////////////////////////////
+

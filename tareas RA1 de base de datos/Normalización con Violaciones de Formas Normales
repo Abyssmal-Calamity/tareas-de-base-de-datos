@@ -1,0 +1,164 @@
+1) Estudiantes y Cursos
+problema: Atributo multivaluado --> Cursos Inscritos (violación 1FN)
+
+Separar cursos:
+Estudiante(id_estudiante, nombre)
+Inscripcion(id_estudiante, curso, fecha)
+
+tambien esta lista para 2FN y 3FN
+-----------------------------------------------------------------
+2) Pedidos
+
+Problemas:
+Productos multivaluados --> 1FN
+Precio total derivado --> 3FN
+
+1FN
+Pedido(id_pedido, cliente, fecha)
+Detalle_Pedido(id_pedido, producto)
+
+2FN,Agregar PK compuesta:
+
+Detalle_Pedido(id_pedido, producto)
+
+3FN
+Pedido(id_pedido, cliente, fecha)
+
+Producto(id_producto, nombre)
+
+Detalle_Pedido(id_pedido, id_producto)
+
+el precio es derivable por lo que se puede eliminar(variable)
+-----------------------------------------------------------------
+3) Empleados y Proyectos
+
+Problema:Dependencia transitiva es decir, Proyecto --> Supervisor (3FN)
+
+Ya cumple 1FN y 2FN.
+
+3FN:
+
+Empleado(id_empleado, nombre)
+
+Proyecto(id_proyecto, supervisor)
+
+Asignacion(id_empleado, id_proyecto, horas, fecha)
+-----------------------------------------------------------------
+4) Facturas
+
+Problemas:
+Multivaluados --> 1FN
+Total derivado --> 3FN
+
+1FN:
+Factura(id_factura, cliente)
+
+Detalle_Factura(id_factura, producto, cantidad, precio, descuento)
+
+2FN:PK compuesta correcta
+
+3FN:
+Factura(id_factura, cliente)
+
+Producto(id_producto, nombre)
+
+Detalle_Factura(
+    id_factura,
+    id_producto,
+    cantidad,
+    precio_unitario,
+    descuento,
+    PRIMARY KEY(id_factura, id_producto)
+)
+--------------------------------------------------------
+5) Cursos y Estudiantes
+Problemas:
+Multivaluados --> 1FN
+Dependencia transitiva: curso --> profesor
+
+1FN:
+Estudiante(id_estudiante, nombre)
+
+Inscripcion(id_estudiante, curso, profesor, calificacion)
+
+2FN ya queda okay.
+
+3FN:
+Estudiante(id_estudiante, nombre)
+
+Curso(id_curso, profesor)
+
+Inscripcion(id_estudiante, id_curso, calificacion)
+---------------------------------------------------------
+6) Compras y Proveedores
+
+Problemas
+Multivaluado --> 1FN
+Dependencia parcial --> 2FN
+
+1FN:
+Compra(id_compra, proveedor, fecha)
+
+Detalle_Compra(id_compra, producto)
+
+2FN:
+Proveedor(id_proveedor, nombre)
+
+Compra(id_compra, id_proveedor, fecha)
+
+3FN:
+Proveedor(id_proveedor, nombre)
+
+Producto(id_producto, nombre)
+
+Compra(id_compra, id_proveedor, fecha)
+
+Detalle_Compra(id_compra, id_producto)
+--------------------------------------------------------------
+7) Clientes y Servicios
+Problemas:
+Multivaluado --> 1FN
+Dependencia transitiva: servicio --> tipo
+
+1FN:
+Cliente(id_cliente, nombre)
+
+Contratacion(id_cliente, servicio, monto, fecha, tipo)
+
+2FN: esta listo para 2FN
+
+3FN:
+Cliente(id_cliente, nombre)
+
+Servicio(id_servicio, tipo)
+
+Contratacion(id_cliente, id_servicio, monto, fecha)
+------------------------------------------------------------------
+8) Alumnos y Actividades
+Problema
+Multivaluado --> 1FN
+
+1FN:
+Alumno(id_alumno, nombre)
+
+Participacion(id_alumno, actividad, fecha)
+
+
+con esto tambien queda listo para 2FN y 3FN
+------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
